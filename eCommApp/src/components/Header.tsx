@@ -1,6 +1,10 @@
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import ContactModal from './ContactModal';
 
 const Header = () => {
+    const [contactOpen, setContactOpen] = useState(false);
+
     return (
         <header className="app-header">
             <h1>The Daily Harvest</h1>
@@ -8,10 +12,12 @@ const Header = () => {
                 <Link to="/">Home</Link>
                 <Link to="/products">Products</Link>
                 <Link to="/cart">Cart</Link>
+                <button type="button" className="nav-button" onClick={() => setContactOpen(true)}>Contact Us</button>
                 <Link to="/login">
                     <button>Admin Login</button>
                 </Link>
             </nav>
+            {contactOpen && <ContactModal onClose={() => setContactOpen(false)} />}
         </header>
     );
 };

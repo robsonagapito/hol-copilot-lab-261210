@@ -25,7 +25,8 @@
   justify-content: center;
 }
 
-.app-header nav a {
+.app-header nav a,
+.app-header nav .nav-button {
   color: white;
   text-decoration: none;
   font-weight: 500;
@@ -34,7 +35,16 @@
   transition: all 0.3s ease;
 }
 
-.app-header nav a:hover {
+.app-header nav .nav-button {
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.app-header nav a:hover,
+.app-header nav .nav-button:hover {
   background: rgba(255, 255, 255, 0.2);
   transform: translateY(-2px);
 }
@@ -226,6 +236,40 @@
   position: relative;
   box-shadow: 0 5px 15px rgba(0,0,0,0.3);
   color: #333;
+}
+
+.contact-modal {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: left;
+  margin: 1rem 0;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.contact-modal button {
+  padding: 0.5rem 1rem;
+  background-color: #667eea;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.contact-modal button:hover {
+  background-color: #5a6fd8;
 }
 
 .close-button {
